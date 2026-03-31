@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Add Calories{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h3>🥗 CalCounter</h3>
+        <nav>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a>Food Log</a>
+            <a>Progress</a>
+            <a class="active">Profile</a>
+        </nav>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="dashboard-main">
+
+        <div class="dashboard-header">
+            <h2>Add food & Calories</h2>
+        </div>
+
+        <div class="auth-card">  <!-- reuse your card style -->
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="floating-group">
+                    {{ daily_calori_form.Item_name }}
+                    <label>Item Name</label>
+                </div>
+
+                <div class="floating-group">
+                    {{ daily_calori_form.Calorie_consumed }}
+                    <label>Calorie Consumed</label>
+                </div>
+
+
+                <div class="floating-group">
+                    {{ daily_calori_form.date }}
+                    <label>Date</label>
+                </div>
+
+                <button type="submit" class="btn-glow full">Add Calories</button>
+            </form>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

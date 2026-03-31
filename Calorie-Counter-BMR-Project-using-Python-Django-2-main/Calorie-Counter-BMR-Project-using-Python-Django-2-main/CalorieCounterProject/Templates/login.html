@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+
+<div class="auth-container">
+    <div class="auth-card">
+
+        <div class="auth-header">
+            <h2>Login</h2>
+
+            {% include 'messages.html' %}
+
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="floating-group">
+                <input type="text" name="Username" required>
+                <label>Username</label>
+            </div>
+
+
+            <div class="floating-group">
+                <input type="password" name="Password" required>
+                <label>Password</label>
+            </div>
+
+
+            <button class="btn-glow full">Login</button>
+        </form>
+
+        <div class="auth-footer">
+            Don't have an account?
+            <a href="{% url 'register' %}">Sign UP</a>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

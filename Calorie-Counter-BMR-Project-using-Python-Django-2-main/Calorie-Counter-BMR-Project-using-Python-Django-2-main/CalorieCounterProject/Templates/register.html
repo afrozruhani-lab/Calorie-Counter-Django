@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+
+<div class="auth-container">
+    <div class="auth-card">
+
+        <div class="auth-header">
+            <h2>Create Account</h2>
+            <p>Start your health journey today</p>
+            {% include 'messages.html' %}
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <div class="floating-group">
+                <input type="text" name="Username" required>
+                <label>Username</label>
+            </div>
+
+            <div class="floating-group">
+                <input type="email" name="Email" required>
+                <label>Email address</label>
+            </div>
+
+            <div class="floating-group">
+                <input type="password" name="Password" required>
+                <label>Password</label>
+            </div>
+
+            <div class="floating-group">
+                <input type="password" name="confirm_password" required>
+                <label>Confirm password</label>
+            </div>
+
+            <button class="btn-glow full">Create Account</button>
+        </form>
+
+        <div class="auth-footer">
+            Already have an account?
+            <a href="{% url 'login' %}">Login</a>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
+
+

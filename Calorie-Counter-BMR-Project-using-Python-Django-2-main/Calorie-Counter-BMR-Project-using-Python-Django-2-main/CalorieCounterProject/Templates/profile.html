@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <h3>🥗 CalCounter</h3>
+        <nav>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a>Food Log</a>
+            <a>Progress</a>
+            <a class="active">Profile</a>
+        </nav>
+    </aside>
+
+    {% comment %} <div class="dashboard-main">
+
+        <div class="dashboard-header">
+            <h2>Your Profile</h2>
+        </div>
+
+        <div class="profile-card">
+            <p><strong>Name:</strong> {{ request.user.profile_user.Name }}</p>
+            <p><strong>Age:</strong> {{ request.user.profile_user.Age }}</p>
+            <p><strong>Gender:</strong> {{ request.user.profile_user.Gender }}</p>
+            <p><strong>Height:</strong> {{ request.user.profile_user.Height }} CM</p>
+            <p><strong>Weight:</strong> {{ request.user.profile_user.Weight }} KG</p>
+
+            <a href="{% url 'profile_update' %}" class="btn-glow">Edit Profile</a>
+        </div>
+
+    </div> {% endcomment %}
+
+    <div class="dashboard-main">
+
+        <div class="dashboard-header">
+            <h2>Your Profile</h2>
+        </div>
+
+        <div class="profile-wrapper">
+
+            <div class="profile-card">
+
+                <!-- Avatar -->
+                <div class="profile-top">
+                    <div class="avatar">
+                        {{ request.user.username|first }}
+                    </div>
+
+                    <div>
+                        <h3>{{ request.user.profile_user.Name }}</h3>
+                        <p>{{ request.user.email }}</p>
+                    </div>
+                </div>
+
+                <!-- Info Grid -->
+                <div class="profile-grid">
+
+                    <div class="info-box">
+                        <span>Age</span>
+                        <h4>{{ request.user.profile_user.Age }}</h4>
+                    </div>
+
+                    <div class="info-box">
+                        <span>Gender</span>
+                        <h4>{{ request.user.profile_user.Gender }}</h4>
+                    </div>
+
+                    <div class="info-box">
+                        <span>Height</span>
+                        <h4>{{ request.user.profile_user.Height }} cm</h4>
+                    </div>
+
+                    <div class="info-box">
+                        <span>Weight</span>
+                        <h4>{{ request.user.profile_user.Weight }} kg</h4>
+                    </div>
+
+                </div>
+
+                <a href="{% url 'profile_update' %}" class="btn-glow full">
+                    Edit Profile
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,39 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CalCounter{% endblock %}</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="container nav-flex">
+        <div class="logo">🥗 cal<span>counter</span></div>
+
+        <nav class="nav-links">
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="#">Food Log</a>
+            <a href="{% url 'profile_view' %}">Profile</a>
+            <a href="{% url 'login' %}" class="btn btn-ghost">Login</a>
+            <a href="{% url 'logout' %}" class="btn btn-ghost">Logout</a>
+            <a href="{% url 'register' %}" class="btn btn-glow">Sign Up</a>
+            
+        </nav>
+    </div>
+</header>
+
+<main class="page">
+    {% block content %}
+    
+    
+    {% endblock %}
+</main>
+
+</body>
+</html>

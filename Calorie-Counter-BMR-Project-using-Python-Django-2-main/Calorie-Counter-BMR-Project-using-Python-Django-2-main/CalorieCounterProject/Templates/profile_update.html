@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Update Profile{% endblock %}
+
+{% block content %}
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <h3>🥗 CalCounter</h3>
+        <nav>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a>Food Log</a>
+            <a>Progress</a>
+            <a class="active">Profile</a>
+        </nav>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="dashboard-main">
+
+        <div class="dashboard-header">
+            <h2>Update Profile</h2>
+        </div>
+
+        <div class="auth-card">  <!-- reuse your card style -->
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="floating-group">
+                    {{ profile_form.Name }}
+                    <label>Name</label>
+                </div>
+
+                <div class="floating-group">
+                    {{ profile_form.Age }}
+                    <label>Age</label>
+                </div>
+
+                <div class="floating-group">
+
+                    <label>Gender</label><br>
+                    {{ profile_form.Gender }}
+                    
+                </div>
+
+                <div class="floating-group">
+                    {{ profile_form.Height }}
+                    <label>Height</label>
+                </div>
+
+                <div class="floating-group">
+                    {{ profile_form.Weight }}
+                    <label>Weight</label>
+                </div>
+
+                <button class="btn-glow full">Save Changes</button>
+            </form>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
